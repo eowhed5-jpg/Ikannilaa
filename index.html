@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Happy Birthday ❤️</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;700&display=swap');
+
+    body {
+      margin: 0;
+      font-family: 'Comfortaa', cursive;
+      background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+      color: #333;
+      overflow-x: hidden;
+    }
+
+    .container {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 3rem;
+      margin-bottom: 10px;
+      color: #ff4560;
+      text-shadow: 2px 2px 8px rgba(0,0,0,0.2);
+    }
+
+    p {
+      max-width: 600px;
+      font-size: 1.2rem;
+      line-height: 1.6;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.9);
+      padding: 40px;
+      border-radius: 25px;
+      box-shadow: 0 25px 50px rgba(0,0,0,0.2);
+      transition: transform 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+    }
+
+    button {
+      margin-top: 25px;
+      padding: 15px 30px;
+      font-size: 1.1rem;
+      border: none;
+      border-radius: 40px;
+      cursor: pointer;
+      background: #ff5f7e;
+      color: white;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    button:hover {
+      transform: scale(1.1);
+      box-shadow: 0 12px 25px rgba(0,0,0,0.3);
+    }
+
+    #secret {
+      display: none;
+      margin-top: 25px;
+      opacity: 0;
+      transition: opacity 1s ease-in-out;
+    }
+
+    #secret.show {
+      display: block;
+      opacity: 1;
+    }
+
+    iframe {
+      margin-top: 20px;
+      border-radius: 12px;
+    }
+
+    @media (max-width: 600px) {
+      h1 { font-size: 2.2rem; }
+      p { font-size: 1rem; }
+      button { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="card">
+      <h1>Happy Birthday ❤️</h1>
+
+      <p>
+        Hallow sayangkuu di hari spesial kamu inii, aku cuma mau bilang satu hal:
+        walaupun jarak kita jauh dan beda negara, perasaan aku ke kamu
+        tetep sama dan ga berkurang sedikittt punnn.
+      </p>
+
+      <button onclick="showMessage()">Dii click yaa sayangkuu 🎁</button>
+
+      <div id="secret">
+        <p>
+          Terimaa kasih yaa sayang sudah bertahan samaa akuuu.
+          Aku mungkinn belum bisa ada di samping kamu sekarangg,
+          tapiii aku janjii: aku akan selalu mikirin kamuu.
+          <br /><br />
+          Selamat ulang tahunn yaa sayanggku.
+          akuu sayangg kamuuu bangettt 🤍
+        </p>
+
+        <iframe
+          src="https://open.spotify.com/embed/playlist/3TgOuFRaejZLj0sJPQYj3t?si=MZu8H8K9TymI6ZlrYfw22Q"
+          width="100%"
+          height="152"
+          frameborder="0"
+          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture">
+        </iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confetti -->
+  <canvas id="confetti"></canvas>
+
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <script>
+    function showMessage() {
+      const secret = document.getElementById('secret');
+      secret.classList.add('show');
+
+      // Confetti effect
+      confetti({
+        particleCount: 100,
+        spread: 70,
+        origin: { y: 0.6 }
+      });
+    }
+  </script>
+</body>
+</html>
